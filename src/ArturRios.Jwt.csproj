@@ -18,7 +18,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>JSON Web Token;JWT;dotnet</PackageTags>
     <RepositoryUrl>https://github.com/artur-rios/dotnet-jwt</RepositoryUrl>
-    <Version>1.5.0</Version>
+    <Version>1.5.1</Version>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\README.md" Pack="true" PackagePath="" />
@@ -30,6 +30,13 @@
   <ItemGroup>
     <PackageReference Include="FluentValidation" Version="12.2.0" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
+    <!--
+      Not used directly: System.IdentityModel.Tokens.Jwt (through Microsoft.IdentityModel.Tokens) asks only for
+      Microsoft.Bcl.Cryptography 10.0.2 or later, which GHSA-jhxf-6qff-p2jg flags (10.0.15 too). Referenced here so that
+      every consumer of this package gets the patched 10.0.16. Drop it once System.IdentityModel.Tokens.Jwt requires a
+      fixed version itself.
+    -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>
 

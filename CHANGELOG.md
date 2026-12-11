@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [1.5.1] - 2026-12-11
 
+### Changed
+
+- `System.IdentityModel.Tokens.Jwt` updated from 8.23.0 to 8.25.0.
+
 ### Security
 
 - `Microsoft.Bcl.Cryptography` 10.0.16 is now a direct dependency. `System.IdentityModel.Tokens.Jwt` 8.25.0 only asks

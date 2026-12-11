@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Security
+
+- `Microsoft.Bcl.Cryptography` 10.0.16 is now a direct dependency. `System.IdentityModel.Tokens.Jwt` 8.25.0 only asks
+  for 10.0.2 or later, which has a high severity vulnerability (GHSA-jhxf-6qff-p2jg; 10.0.15 is affected too), so
+  every project using this package resolved the vulnerable version and NuGet's audit reported `NU1903` for it.
+
 ## [1.5.0] - 2026-11-19
 
 ### Added

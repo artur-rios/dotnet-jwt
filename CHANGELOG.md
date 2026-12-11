@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-11
+
+### Changed
+
+- `System.IdentityModel.Tokens.Jwt` updated from 8.23.0 to 8.25.0.
+
+### Security
+
+- `Microsoft.Bcl.Cryptography` 10.0.16 is now a direct dependency. `System.IdentityModel.Tokens.Jwt` 8.25.0 only asks
+  for 10.0.2 or later, which has a high severity vulnerability (GHSA-jhxf-6qff-p2jg; 10.0.15 is affected too), so
+  every project using this package resolved the vulnerable version and NuGet's audit reported `NU1903` for it.
+
 ## [1.5.0] - 2026-11-19
 
 ### Added
@@ -122,7 +134,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `JwtHandler` to create HMAC-SHA256 signed tokens, validate them against a secret, and read the user id from a
   token's `id` claim.
 
-[Unreleased]: https://github.com/artur-rios/dotnet-jwt/compare/1.5.0...HEAD
+[Unreleased]: https://github.com/artur-rios/dotnet-jwt/compare/1.5.1...HEAD
+[1.5.1]: https://github.com/artur-rios/dotnet-jwt/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/artur-rios/dotnet-jwt/compare/1.4.2...1.5.0
 [1.4.2]: https://github.com/artur-rios/dotnet-jwt/compare/1.4.1...1.4.2
 [1.4.1]: https://github.com/artur-rios/dotnet-jwt/compare/1.4.0...1.4.1

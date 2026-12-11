@@ -8,10 +8,10 @@
 
 checks:
   test:                                  # format, build, test categories (ci/test.sh); the tests run in coverage
-    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:fe0fd4e93bd2fbb47c883b7a6369e5c8d3db8bf01cdc5981f6ee35fbdf3ff4fb
+    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
     run: ci/test.sh
   coverage:                              # every test, once, with coverage, and the HTML report (ci/coverage.sh)
-    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:fe0fd4e93bd2fbb47c883b7a6369e5c8d3db8bf01cdc5981f6ee35fbdf3ff4fb
+    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
     run: ci/coverage.sh
     # docker: true                       # Functional tests that use Testcontainers need the CI engine's socket
     credentials:
@@ -25,7 +25,7 @@ checks:
 # A library whose old workflow had no such step, or that versions each package apart, deletes this section and
 # ci/branch-policy.sh.
 branchPolicy:
-  image: alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+  image: alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
   run: sh ci/branch-policy.sh
 
 deploy:
@@ -33,6 +33,6 @@ deploy:
 
 publish:
   nuget:                                 # on the owner's version tag: packed here with no credential, pushed later
-    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:fe0fd4e93bd2fbb47c883b7a6369e5c8d3db8bf01cdc5981f6ee35fbdf3ff4fb
+    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
     run: ci/pack.sh                      # RELEASE_VERSION is the tag; the packages must carry it
     packages: "artifacts/*.nupkg"

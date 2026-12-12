@@ -4,8 +4,8 @@
 # [coverage]`, the docs Dockerfile). It ports the coverage steps of the library's build-docs-and-coverage-report.yml.
 # yggdrasil.yml runs it in the pinned .NET SDK image from the repository's root.
 #
-# This is CI's one run of the test suite: the `test` check formats, builds and checks the categories, and runs no
-# test, since yggdrasil runs each check in a container of its own and one check cannot read another's result. Every
+# This is CI's only check and its one run of the test suite: it runs ci/test.sh first, which formats, builds and
+# checks the categories but runs no test, then every test once, on that build. Every
 # test runs, of both categories, and each is logged as it finishes. A test that fails fails the check, and so does
 # one that skips: a skipped test would pass the check without running and under-report coverage.
 #
